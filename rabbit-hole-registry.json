@@ -175,9 +175,10 @@
       "kind": "audio",
       "title": "truth-serum.mp3 — content not reviewed",
       "sourceType": "source-claim-or-commentary",
-      "status": "rights-review",
+      "status": "drive-viewing",
       "officialUrl": null,
-      "rightsNote": "Distribution rights not verified; no playback or download link."
+      "rightsNote": "Operator authorized distribution; public link permission confirmed, currently writer rather than viewer. Audio content not reviewed.",
+      "driveUrl": "https://drive.google.com/file/d/1WMXpzzbYPT8Co50fspyDvQXtzJeSCb52/view"
     }
   ],
   "pendingSearch": [
