@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "access": "optional-older-reader-research",
+  "delivery": "publisher-links-only",
+  "reviewedOn": "2026-12-18",
+  "topics": [
+    {
+      "id": "zeitgeist",
+      "prompt": "Identify a claim in a film, then find an independent source that supports or challenges it."
+    },
+    {
+      "id": "society",
+      "prompt": "Compare two explanations for a social institution; what evidence would distinguish them?"
+    },
+    {
+      "id": "government",
+      "prompt": "Distinguish an assertion about law from an authoritative legal source. Do not act on the recording or document as advice."
+    },
+    {
+      "id": "symbolism",
+      "prompt": "Separate a symbolic interpretation from a testable historical or scientific assertion."
+    },
+    {
+      "id": "audio",
+      "prompt": "Before drawing conclusions from an audio excerpt, identify the original speaker, date and full context."
+    }
+  ],
+  "items": [
+    {
+      "id": "zeitgeist-1",
+      "topic": "zeitgeist",
+      "kind": "video",
+      "title": "Zeitgeist: The Movie (2007)",
+      "sourceType": "source-claim-or-commentary",
+      "status": "official-viewing",
+      "officialUrl": "https://zeitgeistmovie.com/watch/",
+      "rightsNote": "Publisher provides viewing options and states non-profit distribution is allowed; use official page, not a Drive copy."
+    },
+    {
+      "id": "zeitgeist-2",
+      "topic": "zeitgeist",
+      "kind": "video",
+      "title": "Zeitgeist: Addendum (2008)",
+      "sourceType": "source-claim-or-commentary",
+      "status": "official-viewing",
+      "officialUrl": "https://zeitgeistmovie.com/watch/",
+      "rightsNote": "Publisher provides viewing options and states non-profit distribution is allowed; use official page, not a Drive copy."
+    },
+    {
+      "id": "zeitgeist-3",
+      "topic": "zeitgeist",
+      "kind": "video",
+      "title": "Zeitgeist: Moving Forward (2011)",
+      "sourceType": "source-claim-or-commentary",
+      "status": "official-viewing",
+      "officialUrl": "https://zeitgeistmovie.com/watch/",
+      "rightsNote": "Publisher provides viewing options and states non-profit distribution is allowed; use official page, not a Drive copy."
+    },
+    {
+      "id": "choice-is-ours",
+      "topic": "society",
+      "kind": "video",
+      "title": "The Choice Is Ours (2016)",
+      "sourceType": "source-claim-or-commentary",
+      "status": "official-viewing",
+      "officialUrl": "https://www.thevenusproject.com/multimedia/the-choice-is-ours-2016-official-full-version/",
+      "rightsNote": "Publisher provides an official full release; link only."
+    },
+    {
+      "id": "story-enslavement",
+      "topic": "society",
+      "kind": "video",
+      "title": "The Story of Your Enslavement",
+      "sourceType": "source-claim-or-commentary",
+      "status": "rights-review",
+      "officialUrl": null,
+      "rightsNote": "Distribution rights not verified; no playback or download link."
+    },
+    {
+      "id": "everyone-must-know",
+      "topic": "society",
+      "kind": "video",
+      "title": "Everyone Must Know This Before It Is Deleted",
+      "sourceType": "source-claim-or-commentary",
+      "status": "rights-review",
+      "officialUrl": null,
+      "rightsNote": "Distribution rights not verified; no playback or download link."
+    },
+    {
+      "id": "sherry-peel-jackson",
+      "topic": "government",
+      "kind": "video",
+      "title": "Sherry Peel Jackson — Income Tax & Federal Reserve (source claims)",
+      "sourceType": "source-claim-or-commentary",
+      "status": "rights-review",
+      "officialUrl": null,
+      "rightsNote": "Distribution rights not verified; no playback or download link."
+    },
+    {
+      "id": "social-security-card",
+      "topic": "government",
+      "kind": "video",
+      "title": "The Correct Way To Use a Social Security Card — Part I (source title)",
+      "sourceType": "source-claim-or-commentary",
+      "status": "rights-review",
+      "officialUrl": null,
+      "rightsNote": "Distribution rights not verified; no playback or download link."
+    },
+    {
+      "id": "strawman-illusion",
+      "topic": "government",
+      "kind": "pdf",
+      "title": "The Strawman Illusion",
+      "sourceType": "source-claim-or-commentary",
+      "status": "rights-review",
+      "officialUrl": null,
+      "rightsNote": "Distribution rights not verified; no playback or download link."
+    },
+    {
+      "id": "esoteric-agenda",
+      "topic": "symbolism",
+      "kind": "video",
+      "title": "Esoteric Agenda — subtitled edition",
+      "sourceType": "source-claim-or-commentary",
+      "status": "rights-review",
+      "officialUrl": null,
+      "rightsNote": "Distribution rights not verified; no playback or download link."
+    },
+    {
+      "id": "blue-swirl",
+      "topic": "symbolism",
+      "kind": "video",
+      "title": "BlueSwirlSecrets",
+      "sourceType": "source-claim-or-commentary",
+      "status": "rights-review",
+      "officialUrl": null,
+      "rightsNote": "Distribution rights not verified; no playback or download link."
+    },
+    {
+      "id": "sacred-geometry",
+      "topic": "symbolism",
+      "kind": "document",
+      "title": "Sacred geometry to the stars",
+      "sourceType": "source-claim-or-commentary",
+      "status": "rights-review",
+      "officialUrl": null,
+      "rightsNote": "Distribution rights not verified; no playback or download link."
+    },
+    {
+      "id": "origins-human",
+      "topic": "symbolism",
+      "kind": "document",
+      "title": "Origins of the Word Human",
+      "sourceType": "source-claim-or-commentary",
+      "status": "rights-review",
+      "officialUrl": null,
+      "rightsNote": "Distribution rights not verified; no playback or download link."
+    },
+    {
+      "id": "truth-serum",
+      "topic": "audio",
+      "kind": "audio",
+      "title": "truth-serum.mp3 — content not reviewed",
+      "sourceType": "source-claim-or-commentary",
+      "status": "rights-review",
+      "officialUrl": null,
+      "rightsNote": "Distribution rights not verified; no playback or download link."
+    }
+  ],
+  "pendingSearch": [
+    "Kymatica",
+    "Additional evolution-related films",
+    "IRS phone recordings",
+    "Additional audio file"
+  ]
+}
