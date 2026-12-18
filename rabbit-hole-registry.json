@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "access": "optional-older-reader-research",
-  "delivery": "publisher-links-only",
+  "delivery": "authorized-drive-and-publisher-links",
   "reviewedOn": "2026-12-18",
   "topics": [
     {
@@ -32,9 +32,10 @@
       "kind": "video",
       "title": "Zeitgeist: The Movie (2007)",
       "sourceType": "source-claim-or-commentary",
-      "status": "official-viewing",
+      "status": "drive-viewing",
       "officialUrl": "https://zeitgeistmovie.com/watch/",
-      "rightsNote": "Publisher provides viewing options and states non-profit distribution is allowed; use official page, not a Drive copy."
+      "rightsNote": "Distribution authorized by site operator; anonymous Drive access not independently verified.",
+      "driveUrl": "https://drive.google.com/file/d/1Okm0RGnfWcdtRhY8l9qg80d6AX0H5F7C/view"
     },
     {
       "id": "zeitgeist-2",
@@ -42,9 +43,10 @@
       "kind": "video",
       "title": "Zeitgeist: Addendum (2008)",
       "sourceType": "source-claim-or-commentary",
-      "status": "official-viewing",
+      "status": "drive-viewing",
       "officialUrl": "https://zeitgeistmovie.com/watch/",
-      "rightsNote": "Publisher provides viewing options and states non-profit distribution is allowed; use official page, not a Drive copy."
+      "rightsNote": "Distribution authorized by site operator; anonymous Drive access not independently verified.",
+      "driveUrl": "https://drive.google.com/file/d/1ojRzhworQUaARUbYLFiXxcdebGAnztkU/view"
     },
     {
       "id": "zeitgeist-3",
@@ -52,9 +54,10 @@
       "kind": "video",
       "title": "Zeitgeist: Moving Forward (2011)",
       "sourceType": "source-claim-or-commentary",
-      "status": "official-viewing",
+      "status": "drive-viewing",
       "officialUrl": "https://zeitgeistmovie.com/watch/",
-      "rightsNote": "Publisher provides viewing options and states non-profit distribution is allowed; use official page, not a Drive copy."
+      "rightsNote": "Distribution authorized by site operator; anonymous Drive access not independently verified.",
+      "driveUrl": "https://drive.google.com/file/d/1VvVkefAAuclxkWTZU-yiZksSU1tkbZ5s/view"
     },
     {
       "id": "choice-is-ours",
@@ -62,9 +65,10 @@
       "kind": "video",
       "title": "The Choice Is Ours (2016)",
       "sourceType": "source-claim-or-commentary",
-      "status": "official-viewing",
+      "status": "drive-viewing",
       "officialUrl": "https://www.thevenusproject.com/multimedia/the-choice-is-ours-2016-official-full-version/",
-      "rightsNote": "Publisher provides an official full release; link only."
+      "rightsNote": "Distribution authorized by site operator; anonymous Drive access not independently verified.",
+      "driveUrl": "https://drive.google.com/file/d/1owcnMbzu2uvM5JRooGcVrlIpk7Vp-UYC/view"
     },
     {
       "id": "story-enslavement",
@@ -72,9 +76,10 @@
       "kind": "video",
       "title": "The Story of Your Enslavement",
       "sourceType": "source-claim-or-commentary",
-      "status": "rights-review",
+      "status": "drive-viewing",
       "officialUrl": null,
-      "rightsNote": "Distribution rights not verified; no playback or download link."
+      "rightsNote": "Distribution authorized by site operator; anonymous Drive access not independently verified.",
+      "driveUrl": "https://drive.google.com/file/d/1VWBAWjXkAsbYlwz1mQIm37MZgS77O6bH/view"
     },
     {
       "id": "everyone-must-know",
@@ -82,9 +87,10 @@
       "kind": "video",
       "title": "Everyone Must Know This Before It Is Deleted",
       "sourceType": "source-claim-or-commentary",
-      "status": "rights-review",
+      "status": "drive-viewing",
       "officialUrl": null,
-      "rightsNote": "Distribution rights not verified; no playback or download link."
+      "rightsNote": "Distribution authorized by site operator; anonymous Drive access not independently verified.",
+      "driveUrl": "https://drive.google.com/file/d/1jXFIOUoVintk-WCDpuJLqRdgBTc3b-nK/view"
     },
     {
       "id": "sherry-peel-jackson",
@@ -92,9 +98,10 @@
       "kind": "video",
       "title": "Sherry Peel Jackson — Income Tax & Federal Reserve (source claims)",
       "sourceType": "source-claim-or-commentary",
-      "status": "rights-review",
+      "status": "drive-viewing",
       "officialUrl": null,
-      "rightsNote": "Distribution rights not verified; no playback or download link."
+      "rightsNote": "Distribution authorized by site operator; anonymous Drive access not independently verified.",
+      "driveUrl": "https://drive.google.com/file/d/10VWE8tCeO_ZCsqWRppn9pkNAB4RUEqCJ/view"
     },
     {
       "id": "social-security-card",
@@ -102,9 +109,10 @@
       "kind": "video",
       "title": "The Correct Way To Use a Social Security Card — Part I (source title)",
       "sourceType": "source-claim-or-commentary",
-      "status": "rights-review",
+      "status": "drive-viewing",
       "officialUrl": null,
-      "rightsNote": "Distribution rights not verified; no playback or download link."
+      "rightsNote": "Distribution authorized by site operator; anonymous Drive access not independently verified.",
+      "driveUrl": "https://drive.google.com/file/d/1CIHD_7aNAl3HTW46TfndkMyJm2ja1lRM/view"
     },
     {
       "id": "strawman-illusion",
@@ -122,9 +130,10 @@
       "kind": "video",
       "title": "Esoteric Agenda — subtitled edition",
       "sourceType": "source-claim-or-commentary",
-      "status": "rights-review",
+      "status": "drive-viewing",
       "officialUrl": null,
-      "rightsNote": "Distribution rights not verified; no playback or download link."
+      "rightsNote": "Distribution authorized by site operator; anonymous Drive access not independently verified.",
+      "driveUrl": "https://drive.google.com/file/d/1lA49hjt5q59bANh6QeCNgGCcSYGGlmED/view"
     },
     {
       "id": "blue-swirl",
@@ -132,9 +141,10 @@
       "kind": "video",
       "title": "BlueSwirlSecrets",
       "sourceType": "source-claim-or-commentary",
-      "status": "rights-review",
+      "status": "drive-viewing",
       "officialUrl": null,
-      "rightsNote": "Distribution rights not verified; no playback or download link."
+      "rightsNote": "Distribution authorized by site operator; anonymous Drive access not independently verified.",
+      "driveUrl": "https://drive.google.com/file/d/1-Opt_FJVUhAsN5sIcJz5QV-zSI0fesrv/view"
     },
     {
       "id": "sacred-geometry",
@@ -142,9 +152,10 @@
       "kind": "document",
       "title": "Sacred geometry to the stars",
       "sourceType": "source-claim-or-commentary",
-      "status": "rights-review",
+      "status": "drive-viewing",
       "officialUrl": null,
-      "rightsNote": "Distribution rights not verified; no playback or download link."
+      "rightsNote": "Distribution authorized by site operator; anonymous Drive access not independently verified.",
+      "driveUrl": "https://drive.google.com/file/d/1Fspd4YOWQR-3B_KEaoBDO6_0twN7OvAO/view"
     },
     {
       "id": "origins-human",
@@ -152,9 +163,10 @@
       "kind": "document",
       "title": "Origins of the Word Human",
       "sourceType": "source-claim-or-commentary",
-      "status": "rights-review",
+      "status": "drive-viewing",
       "officialUrl": null,
-      "rightsNote": "Distribution rights not verified; no playback or download link."
+      "rightsNote": "Distribution authorized by site operator; anonymous Drive access not independently verified.",
+      "driveUrl": "https://drive.google.com/file/d/1qZK3jpU7424cs4LMC62fpcM3C3wWSxj8/view"
     },
     {
       "id": "truth-serum",
