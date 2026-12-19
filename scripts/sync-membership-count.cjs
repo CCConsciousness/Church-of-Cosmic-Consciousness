@@ -11,11 +11,23 @@ if (credentials.project_id !== "ccc-cosmic-broadcast-network") {
 admin.initializeApp({credential: admin.credential.cert(credentials)});
 (async () => {
   let count = 0, token;
+  const accounts = [];
   do {
     const page = await admin.auth().listUsers(1000, token);
     count += page.users.length;
+    for (const user of page.users) if (user.email) accounts.push({email:user.email,verified:user.emailVerified===true,disabled:user.disabled===true});
     token = page.pageToken;
   } while (token);
+  const db = admin.firestore();
+  const existing = await db.collection("adminStats").get();
+  const chunks = [];
+  for(let i=0;i<accounts.length;i+=500) chunks.push(accounts.slice(i,i+500));
+  if(!chunks.length) chunks.push([]);
+  const desired = new Set(chunks.map((_,i)=>"directory-"+i));
+  const writer = db.bulkWriter();
+  const writes = chunks.map((rows,i)=>writer.set(db.doc("adminStats/directory-"+i),{accounts:rows,lastUpdated:admin.firestore.FieldValue.serverTimestamp()}));
+  for(const doc of existing.docs) if(doc.id.startsWith("directory-")&&!desired.has(doc.id)) writes.push(writer.delete(doc.ref));
+  await Promise.all([writer.close(),...writes]);
   await admin.firestore().doc("adminStats/membership").set({
     totalRegisteredAccounts: count,
     lastUpdated: admin.firestore.FieldValue.serverTimestamp(),
