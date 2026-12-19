@@ -1,0 +1,37 @@
+name: Green Rose Automatic Welcome Engine
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Initialize future-member cutoff or process eligible members
+        type: choice
+        options:
+          - initialize
+          - process
+        default: initialize
+permissions:
+  contents: read
+concurrency:
+  group: gro-welcome-engine
+  cancel-in-progress: false
+jobs:
+  welcome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Firebase Admin SDK
+        run: npm install --no-save --no-package-lock firebase-admin@13
+      - name: Check syntax
+        run: node --check scripts/welcome-engine.cjs
+      - name: Run welcome engine
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          GRO_WELCOME_EMAIL_PASSWORD: ${{ secrets.GRO_WELCOME_EMAIL_PASSWORD }}
+          WELCOME_MODE: ${{ inputs.mode || 'process' }}
+        run: node scripts/welcome-engine.cjs
