@@ -70,6 +70,14 @@ button:disabled{opacity:.5}
 <div class="stats"><div class="stat"><small>Total Registered Accounts</small><strong id="memberCount" aria-live="polite">—</strong><small id="memberCountStatus">Checking secure statistics…</small><p class="note" id="memberCountUpdated" aria-live="polite">Last synchronized: not available</p></div></div>
 <p class="note">The total is a protected snapshot of Firebase Authentication accounts, not a live count. Use the synchronization time below to check freshness.</p>
 <button id="refreshStatsBtn" type="button">Refresh Membership Statistics</button>
+<div id="directoryPanel" hidden>
+<h2>Registered Members Directory</h2>
+<p class="note">Private account directory. Use BCC for group messages; registration alone is not promotional consent.</p>
+<label>Registered email addresses<textarea id="memberEmails" readonly autocomplete="off"></textarea></label>
+<button id="copyEmails" type="button">Copy All Emails</button>
+<button id="copyVerified" type="button">Copy Verified Emails</button>
+<p id="directoryStatus" role="status"></p>
+</div>
 </section>
 
 <section class="panel" id="publishPanel" hidden>
@@ -131,7 +139,8 @@ import {
   addDoc,
   serverTimestamp,
   doc,
-  getDoc
+  getDoc,
+  getDocsFromServer
 } from
 "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
@@ -178,7 +187,39 @@ async function refreshMembershipCount() {
       : "Live membership count not yet configured.";
   }
 }
-el("refreshStatsBtn").onclick = refreshMembershipCount;
+let verifiedEmails = "";
+let directoryRequest = 0;
+function clearDirectory(){
+  directoryRequest++;
+  verifiedEmails = "";
+  el("memberEmails").value = "";
+  el("directoryPanel").hidden = true;
+  el("directoryStatus").textContent = "";
+}
+async function refreshDirectory(){
+  clearDirectory();
+  const request = directoryRequest;
+  const user = auth.currentUser;
+  if (!user) return;
+  try {
+    const snapshot = await getDocsFromServer(collection(db,"adminStats"));
+    if (request !== directoryRequest || auth.currentUser?.uid !== user.uid) return;
+    const rows = snapshot.docs.filter(d=>d.id.startsWith("directory-")).flatMap(d=>Array.isArray(d.data().accounts)?d.data().accounts:[]);
+    const emails = rows.filter(r=>typeof r.email==="string" && !r.disabled);
+    el("memberEmails").value = [...new Set(emails.map(r=>r.email))].sort().join(", ");
+    verifiedEmails = [...new Set(emails.filter(r=>r.verified===true).map(r=>r.email))].sort().join(", ");
+    el("directoryPanel").hidden = false;
+    el("directoryStatus").textContent = snapshot.docs.some(d=>d.id.startsWith("directory-")) ? "Directory loaded from secure database." : "Directory synchronization pending.";
+  } catch { if(request===directoryRequest) clearDirectory(); }
+}
+async function copyDirectory(value){
+  if(!value){el("directoryStatus").textContent="No addresses available.";return;}
+  try{await navigator.clipboard.writeText(value);el("directoryStatus").textContent="Copied. Paste into BCC.";}
+  catch{el("memberEmails").focus();el("memberEmails").select();el("directoryStatus").textContent="Clipboard unavailable. Select and copy manually.";}
+}
+el("copyEmails").onclick=()=>copyDirectory(el("memberEmails").value);
+el("copyVerified").onclick=()=>copyDirectory(verifiedEmails);
+el("refreshStatsBtn").onclick = ()=>{refreshMembershipCount();refreshDirectory();};
 
 onAuthStateChanged(auth, user => {
   el("dashboardPanel").hidden = !user;
@@ -186,8 +227,8 @@ onAuthStateChanged(auth, user => {
   el("publishPanel").hidden = !user;
   el("account").textContent = user ? user.email : "";
   status(user ? "Signed in. Ready to publish." : "Sign in to continue.");
-  if (user) refreshMembershipCount();
-  else { el("memberCount").textContent = "—"; el("memberCountStatus").textContent = "Sign in to view statistics."; el("memberCountUpdated").textContent = "Last synchronized: unavailable"; }
+  if (user) { refreshMembershipCount(); refreshDirectory(); }
+  else { clearDirectory(); el("memberCount").textContent = "—"; el("memberCountStatus").textContent = "Sign in to view statistics."; el("memberCountUpdated").textContent = "Last synchronized: unavailable"; }
 });
 
 el("loginBtn").onclick = async () => {
