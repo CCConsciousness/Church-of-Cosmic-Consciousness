@@ -1,0 +1,68 @@
+name: Green Rose Welcome Email Test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  send-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send approved welcome template to owner only
+        env:
+          GRO_WELCOME_EMAIL_PASSWORD: ${{ secrets.GRO_WELCOME_EMAIL_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import os, smtplib, ssl
+          from email.message import EmailMessage
+          from email.utils import formataddr
+          sender = "greenroseorganizations@gmail.com"
+          recipient = "shawnmalzahns@gmail.com"
+          password = os.environ.get("GRO_WELCOME_EMAIL_PASSWORD")
+          if not password:
+              raise SystemExit("Missing welcome email secret.")
+          msg = EmailMessage()
+          msg["From"] = formataddr(("Green Rose Organization", sender))
+          msg["To"] = recipient
+          msg["Subject"] = "🌹 Welcome to the Green Rose Organization — Your Journey Begins!"
+          msg.set_content("""Greetings, fellow explorer!
+
+          Thank you for subscribing to the Green Rose Organization and becoming part of our growing community of conscious learners. 🌎
+
+          Our mission is to cultivate the Mind, Mood, and Manners through education, creativity, self-discovery, and spiritual inquiry.
+
+          As a member, you're invited to explore:
+
+          🎮 Yodabuntu — An interactive journey of wisdom and personal development.
+
+          🎶 The Eternal Cosmic Jukebox — Music, meditation, and educational media.
+
+          🐇 The Rabbit Hole — Explore unconventional ideas and alternative perspectives through independent inquiry.
+
+          📚 The Church of Cosmic Consciousness — Spiritual education and philosophical exploration.
+
+          ✍️ The Cosmic Poetry Slam — A space for creative expression.
+
+          Begin your adventure at our headquarters:
+
+          https://greenroseorganization.com
+
+          A personal note from our founder:
+
+          Thank you for becoming part of this journey. May our collective pursuit of knowledge, wisdom, and understanding inspire us to become better versions of ourselves.
+
+          With gratitude and respect,
+
+          Shawn Michael Malzahn
+          Founder & Principal Director
+          🌹 Green Rose Organization
+
+          #GreenRoseOrganization #CosmicConsciousness #Yodabuntu #SelfDiscovery #PersonalGrowth""")
+          try:
+              with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20, context=ssl.create_default_context()) as smtp:
+                  smtp.login(sender, password)
+                  smtp.send_message(msg)
+          except Exception:
+              raise SystemExit("Test send failed; check SMTP configuration.")
+          print("Gmail accepted the welcome test email for delivery.")
+          PY
