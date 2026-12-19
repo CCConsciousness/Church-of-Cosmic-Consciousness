@@ -1,0 +1,29 @@
+name: Green Rose Welcome Email Preflight
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify Gmail SMTP authentication without sending mail
+        env:
+          GRO_WELCOME_EMAIL_PASSWORD: ${{ secrets.GRO_WELCOME_EMAIL_PASSWORD }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, smtplib, ssl, sys
+          password = os.environ.get("GRO_WELCOME_EMAIL_PASSWORD", "")
+          if not password:
+              sys.exit("Required welcome email secret is missing.")
+          try:
+              with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20, context=ssl.create_default_context()) as smtp:
+                  smtp.login("greenroseorganizations@gmail.com", password)
+          except smtplib.SMTPAuthenticationError:
+              sys.exit("Gmail authentication rejected. Check account and app password.")
+          except Exception:
+              sys.exit("SMTP connection failed; check network or service availability.")
+          print("Gmail SMTP authentication successful. No email sent.")
+          PY
